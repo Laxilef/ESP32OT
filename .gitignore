@@ -1,5 +1,6 @@
+.pio
+.dummy
+.vscode
+agent-notes/*
 !CMakeLists.txt
-/.pio/
-/.vscode/
-/agent-notes/*
 !.gitkeep
