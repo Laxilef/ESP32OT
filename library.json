@@ -1,6 +1,6 @@
 {
   "name": "ESP32OT",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OpenTherm master/slave communication for ESP32 using RMT, an internal worker, typed messages and transparent proxy examples. Based on Ihor Melnyk's original OpenTherm library. Requires ESP-IDF 6 RMT APIs.",
   "keywords": ["opentherm", "esp32", "rmt", "master", "slave", "gateway"],
   "license": "GPL-3.0-only",

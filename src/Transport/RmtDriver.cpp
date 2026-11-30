@@ -455,6 +455,12 @@ namespace ESP32OT::Transport {
       rxConfig.mem_block_symbols *= 2;
     #endif
     rxConfig.intr_priority = 1;
+
+    // The RMT RX setup enables input but can leave a previous GPIO driver active.
+    if (error == ESP_OK) {
+      error = gpio_output_disable(rxGpio);
+    }
+
     if (error == ESP_OK) {
       error = rmt_new_rx_channel(&rxConfig, &rmt->rx);
     }
@@ -482,6 +488,12 @@ namespace ESP32OT::Transport {
     txConfig.trans_queue_depth = 1;
     txConfig.intr_priority = 1;
     txConfig.flags.init_level = 1;
+
+    // A previous peripheral may have left the TX GPIO in open-drain mode.
+    if (error == ESP_OK) {
+      error = gpio_od_disable(txGpio);
+    }
+
     if (error == ESP_OK) {
       error = rmt_new_tx_channel(&txConfig, &rmt->tx);
       rmt->gpioConfigured = error == ESP_OK;
